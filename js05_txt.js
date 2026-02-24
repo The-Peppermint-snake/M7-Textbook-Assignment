@@ -35,6 +35,7 @@ function createLightbox() {
    lightbox.appendChild(lbPlay);
    lbPlay.id = "lbPlay"
    lbPlay.innerHTML = "&#9199;";
+
    let timeID;
    lbPlay.onclick = function() {
       if (timeID) {
@@ -49,10 +50,10 @@ function createLightbox() {
    lightbox.appendChild(lbImages);
    lbImages.id = "lbImages"
 
-   for (let i =0; i < imgCount; i++) {
+   for (let i = 0; i < imgCount; i++) {
       let image = document.createElement("img");
       image.src = imgFiles[i];
-      image.alt = imgCaptions[image];
+      image.alt = imgCaptions[i];
       image.onclick = createOverlay;
       lbImages.appendChild(image);
    }
@@ -67,7 +68,7 @@ function createLightbox() {
       lbImages.insertBefore(lbImages.lastElementChild, lbImages.firstElementChild);
       (currentImg > 1) ? currentImg-- : currentImg = imgCount;
       lbCounter.textContent = currentImg + " / " + imgCount;      
-   }
+   } 
 
    function createOverlay() {
       let overLay = document.createElement("div");
@@ -75,6 +76,23 @@ function createLightbox() {
 
       let figureBox = document.createElement("figure");
       overLay.appendChild(figureBox);
+
+      document.body.appendChild(overLay);
+
+      let overLayImage = this.cloneNode("true");
+      figureBox.appendChild(overLayImage);
+
+      let overlayCaption = document.createElement("figcaption");
+      overlayCaption.textContent = this.alt;
+      figureBox.appendChild(overlayCaption);
+
+      let closeBox =  document.createElement("div");
+      closeBox.id = "lbOverlayClose";
+      closeBox.innerHTML = "&times";
+      closeBox.onclick = function() {
+         document.body.removeChild(overLay);
+      }
+      overLay.appendChild(closeBox)
 
       document.body.appendChild(overLay);
    }
@@ -89,7 +107,8 @@ function setupGallery() {
    
    let galleryTitle = document.createElement("h1");
    galleryTitle.id = "galleryTitle";
-   galleryTitle.textContent = slidesTitle;
+   galleryTitle.textContent = "slidesTitle";
+   console.log(galleryTitle)
    galleryBox.appendChild(galleryTitle);
    
    let slideCounter = document.createElement("div");
